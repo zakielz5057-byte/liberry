@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คืนหนังสือ | Library System</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .return-container {
+            max-width: 750px;
+            margin: 55px auto;
+            padding: 20px;
+        }
+
+        .return-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #e5e5e0;
+        }
+
+        .book-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            background: #f5f5f2;
+            border-radius: 8px;
+        }
+
+        .book-icon {
+            font-size: 45px;
+        }
+
+        .book-detail {
+            line-height: 1.8;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            background: #fff0dc;
+            color: #a66b19;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .notice {
+            background: #eef4ec;
+            color: #526b56;
+            padding: 14px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .return-card button {
+            margin-top: 15px;
+        }
+
+        @media(max-width: 600px) {
+            .book-item {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">LIBRARY SYSTEM</div>
+
+    <div class="menu">
+        <a href="index.html">หน้าแรก</a>
+        <a href="books.php">หนังสือ</a>
+        <a href="history.php">ประวัติ</a>
+    </div>
+</nav>
+
+<div class="return-container">
+
+    <div class="return-card">
+
+        <h2>คืนหนังสือ</h2>
+
+        <p class="description">
+            รายการหนังสือที่คุณกำลังยืมอยู่
+        </p>
+
+        <div class="book-item">
+
+            <div class="book-icon">📘</div>
+
+            <div class="book-detail">
+                <h3>การเขียนโปรแกรมเบื้องต้น</h3>
+                <p>รหัสหนังสือ: BK001</p>
+                <p>วันที่ยืม: 10/12/2026</p>
+                <p>กำหนดคืน: 17/12/2026</p>
+
+                <span class="status">
+                    กำลังถูกยืม
+                </span>
+            </div>
+
+        </div>
+
+        <div class="notice">
+            กรุณาตรวจสอบหนังสือก่อนยืนยันการคืน
+        </div>
+
+        <form id="returnForm">
+
+            <label>วันที่คืนหนังสือ</label>
+
+            <input
+                type="date"
+                id="returnDate"
+                required
+            >
+
+            <button type="submit">
+                ยืนยันการคืนหนังสือ
+            </button>
+
+        </form>
+
+        <div class="back">
+            <a href="books.php">← กลับไปรายการหนังสือ</a>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    const today = new Date();
+
+    document.getElementById("returnDate").value =
+        today.toISOString().split("T")[0];
+
+    document.getElementById("returnDate").max =
+        today.toISOString().split("T")[0];
+
+    document.getElementById("returnForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            alert(
+                "ตัวอย่างการคืนหนังสือ: ยังไม่ได้บันทึกลงฐานข้อมูล"
+            );
+
+        });
+</script>
+
+</body>
+</html>

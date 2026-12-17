@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายการหนังสือ | Library System</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .books-container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .books-container h2 {
+            margin-bottom: 10px;
+        }
+
+        .search-box {
+            margin: 25px 0;
+        }
+
+        .search-box input {
+            max-width: 400px;
+        }
+
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .book-card {
+            background: white;
+            border: 1px solid #e5e5e0;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .book-icon {
+            height: 130px;
+            background: #e9eee8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 55px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .book-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        .available {
+            background: #e2f2e5;
+            color: #347344;
+        }
+
+        .borrowed {
+            background: #fbe9e7;
+            color: #b74336;
+        }
+
+        .book-card button {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">LIBRARY SYSTEM</div>
+
+    <div class="menu">
+        <a href="index.html">หน้าแรก</a>
+        <a href="books.php">หนังสือ</a>
+        <a href="login.php">เข้าสู่ระบบ</a>
+    </div>
+</nav>
+
+<div class="books-container">
+
+    <h2>รายการหนังสือทั้งหมด</h2>
+
+    <p class="description">
+        เลือกดูหนังสือที่ต้องการและตรวจสอบสถานะการยืม
+    </p>
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="searchBook"
+            placeholder="ค้นหาชื่อหนังสือ..."
+            onkeyup="searchBooks()"
+        >
+    </div>
+
+    <div class="book-grid" id="bookList">
+
+        <div class="book-card">
+            <div class="book-icon">📘</div>
+            <h3>การเขียนโปรแกรมเบื้องต้น</h3>
+            <p>หมวดหมู่: เทคโนโลยี</p>
+            <span class="status available">ว่าง - ยืมได้</span>
+            <button onclick="alert('กรุณาเข้าสู่ระบบก่อนยืมหนังสือ')">
+                ยืมหนังสือ
+            </button>
+        </div>
+
+        <div class="book-card">
+            <div class="book-icon">📗</div>
+            <h3>พื้นฐานฐานข้อมูล</h3>
+            <p>หมวดหมู่: คอมพิวเตอร์</p>
+            <span class="status borrowed">ถูกยืมแล้ว</span>
+            <button disabled>
+                ไม่สามารถยืมได้
+            </button>
+        </div>
+
+        <div class="book-card">
+            <div class="book-icon">📕</div>
+            <h3>การพัฒนาเว็บไซต์</h3>
+            <p>หมวดหมู่: เทคโนโลยี</p>
+            <span class="status available">ว่าง - ยืมได้</span>
+            <button onclick="alert('กรุณาเข้าสู่ระบบก่อนยืมหนังสือ')">
+                ยืมหนังสือ
+            </button>
+        </div>
+
+        <div class="book-card">
+            <div class="book-icon">📙</div>
+            <h3>การออกแบบ UX/UI</h3>
+            <p>หมวดหมู่: การออกแบบ</p>
+            <span class="status available">ว่าง - ยืมได้</span>
+            <button onclick="alert('กรุณาเข้าสู่ระบบก่อนยืมหนังสือ')">
+                ยืมหนังสือ
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    Library Management System
+</footer>
+
+<script>
+    function searchBooks() {
+        let input = document.getElementById("searchBook")
+            .value.toLowerCase();
+
+        let books = document.querySelectorAll(".book-card");
+
+        books.forEach(function(book) {
+            let name = book.querySelector("h3")
+                .textContent.toLowerCase();
+
+            book.style.display = name.includes(input)
+                ? "block"
+                : "none";
+        });
+    }
+</script>
+
+</body>
+</html>

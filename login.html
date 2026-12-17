@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เข้าสู่ระบบ | Library System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">LIBRARY SYSTEM</div>
+</nav>
+
+<div class="container">
+
+    <h2>เข้าสู่ระบบ</h2>
+
+    <p class="description">
+        กรุณากรอกข้อมูลเพื่อเข้าใช้งานห้องสมุดออนไลน์
+    </p>
+
+    <form action="login.php" method="POST">
+
+        <label>อีเมล</label>
+        <input type="email"
+               name="email"
+               placeholder="กรอกอีเมลของคุณ"
+               required>
+
+        <label>รหัสผ่าน</label>
+        <input type="password"
+               name="password"
+               placeholder="กรอกรหัสผ่าน"
+               required>
+
+        <button type="submit" name="login">
+            เข้าสู่ระบบ
+        </button>
+
+    </form>
+
+    <div class="register">
+        ยังไม่มีบัญชี?
+        <a href="register.php">สมัครสมาชิก</a>
+    </div>
+
+    <div class="back">
+        <a href="index.html">← กลับหน้าหลัก</a>
+    </div>
+
+</div>
+
+</body>
+</html>

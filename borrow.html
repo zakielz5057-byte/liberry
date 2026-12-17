@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ยืมหนังสือ | Library System</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .borrow-container {
+            max-width: 650px;
+            margin: 55px auto;
+            padding: 20px;
+        }
+
+        .borrow-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #e5e5e0;
+        }
+
+        .book-preview {
+            background: #e9eee8;
+            text-align: center;
+            padding: 25px;
+            font-size: 60px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .book-info {
+            line-height: 2;
+            margin-bottom: 25px;
+        }
+
+        .notice {
+            background: #eef4ec;
+            color: #526b56;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .borrow-card button {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">LIBRARY SYSTEM</div>
+
+    <div class="menu">
+        <a href="index.html">หน้าแรก</a>
+        <a href="books.php">หนังสือ</a>
+        <a href="login.php">เข้าสู่ระบบ</a>
+    </div>
+</nav>
+
+<div class="borrow-container">
+
+    <div class="borrow-card">
+
+        <h2>ยืมหนังสือ</h2>
+
+        <p class="description">
+            ตรวจสอบรายละเอียดก่อนทำรายการยืม
+        </p>
+
+        <div class="book-preview">
+            📘
+        </div>
+
+        <div class="book-info">
+            <h3>การเขียนโปรแกรมเบื้องต้น</h3>
+            <p>รหัสหนังสือ: BK001</p>
+            <p>หมวดหมู่: เทคโนโลยี</p>
+            <p>สถานะ: <span style="color:green;">ว่าง - สามารถยืมได้</span></p>
+        </div>
+
+        <div class="notice">
+            กรุณาตรวจสอบข้อมูลหนังสือก่อนยืนยันการยืม
+        </div>
+
+        <form id="borrowForm">
+
+            <label>วันที่ยืม</label>
+            <input type="date" id="borrowDate" required>
+
+            <label>วันที่กำหนดคืน</label>
+            <input type="date" id="returnDate" required>
+
+            <button type="submit">
+                ยืนยันการยืมหนังสือ
+            </button>
+
+        </form>
+
+        <div class="back">
+            <a href="books.php">← กลับไปหน้ารายการหนังสือ</a>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    const today = new Date();
+    const dueDate = new Date();
+
+    dueDate.setDate(today.getDate() + 7);
+
+    function formatDate(date) {
+        return date.toISOString().split('T')[0];
+    }
+
+    document.getElementById("borrowDate").value =
+        formatDate(today);
+
+    document.getElementById("returnDate").value =
+        formatDate(dueDate);
+
+    document.getElementById("borrowDate").min =
+        formatDate(today);
+
+    document.getElementById("returnDate").min =
+        formatDate(today);
+
+    document.getElementById("borrowForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const borrow = new Date(
+                document.getElementById("borrowDate").value
+            );
+
+            const returnDate = new Date(
+                document.getElementById("returnDate").value
+            );
+
+            if (returnDate <= borrow) {
+                alert("วันคืนต้องอยู่หลังวันยืม");
+                return;
+            }
+
+            alert("ตัวอย่างการยืมหนังสือ: ยังไม่ได้บันทึกลงฐานข้อมูล");
+
+        });
+</script>
+
+</body>
+</html>

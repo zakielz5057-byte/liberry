@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สมัครสมาชิก | Library System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+    <div class="logo">LIBRARY SYSTEM</div>
+</nav>
+
+<div class="container">
+
+    <h2>สมัครสมาชิก</h2>
+
+    <p class="description">
+        สร้างบัญชีเพื่อเข้าใช้งานห้องสมุดออนไลน์
+    </p>
+
+    <form action="register.html" method="POST">
+
+        <label>ชื่อ-นามสกุล</label>
+        <input type="text" name="fullname"
+               placeholder="กรอกชื่อ-นามสกุล" required>
+
+        <label>อีเมล</label>
+        <input type="email" name="email"
+               placeholder="กรอกอีเมล" required>
+
+        <label>รหัสผ่าน</label>
+        <input type="password" name="password"
+               placeholder="กรอกรหัสผ่านอย่างน้อย 8 ตัว"
+               minlength="8" required>
+
+        <label>ยืนยันรหัสผ่าน</label>
+        <input type="password" name="confirm_password"
+               placeholder="กรอกรหัสผ่านอีกครั้ง"
+               minlength="8" required>
+
+        <button type="submit" name="register">
+            สมัครสมาชิก
+        </button>
+
+    </form>
+
+    <div class="register">
+        มีบัญชีอยู่แล้ว?
+        <a href="login.html">เข้าสู่ระบบ</a>
+    </div>
+
+    <div class="back">
+        <a href="index.html">← กลับหน้าหลัก</a>
+    </div>
+
+</div>
+
+</body>
+</html>
